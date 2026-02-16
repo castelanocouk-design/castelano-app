@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Castelano Bingham - Order Online</title>
+    
+    <link rel="apple-touch-icon" href="icona.jpg">
+    <link rel="icon" type="image/jpeg" href="icona.jpg">
+
+    <style>
+        :root {
+            --blue: #3d4f5e;
+            --dark-blue: #2a3742;
+            --gold: #b39359;
+            --red: #d93025;
+            --whatsapp: #28a745;
+            --bg-light: #f8f9fa;
+            --text-main: #222;
+            --text-muted: #666;
+            --border: #eeeeee;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            background-color: white; 
+            color: var(--text-main); 
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        header { 
+            background: white; 
+            padding: 40px 20px 20px; 
+            text-align: center; 
+        }
+
+        .logo { 
+            max-width: 450px; 
+            width: 85%; 
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .tagline {
+            color: var(--gold); 
+            font-size: 1.1rem; 
+            text-transform: uppercase;
+            letter-spacing: 4px; 
+            font-weight: 600;
+        }
+
+        .container { 
+            max-width: 600px; 
+            margin: auto; 
+            padding: 0 20px 100px; 
+        }
+
+        .banner {
+            background: #fff4f4; 
+            border: 2px solid var(--red); 
+            padding: 15px; 
+            text-align: center;
+            margin: 20px 0; 
+            border-radius: 12px; 
+            color: var(--red); 
+            font-weight: 800;
+            text-transform: uppercase; 
+            font-size: 0.9rem;
+        }
+
+        /* Menu Categories */
+        .category-header { 
+            background: var(--bg-light); 
+            padding: 18px; 
+            text-align: center; 
+            margin: 45px 0 15px; 
+            border-radius: 10px; 
+            color: var(--blue); 
+            text-transform: uppercase; 
+            font-weight: 800; 
+            font-size: 1.3rem; 
+            letter-spacing: 2px;
+            border-left: 5px solid var(--blue);
+        }
+
+        .category-info {
+            text-align: center;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* Dish Cards */
+        .dish { 
+            border-bottom: 1px solid var(--border); 
+            padding: 30px 0; 
+            display: flex; 
+            flex-direction: column;
+        }
+
+        .dish-top { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: baseline; 
+            margin-bottom: 6px; 
+        }
+
+        .dish-name { 
+            font-weight: 700; 
+            font-size: 1.2rem; 
+            text-transform: uppercase; 
+            color: black;
+            flex: 1;
+        }
+
+        .dish-price { 
+            font-weight: 700; 
+            color: var(--blue); 
+            font-size: 1.2rem; 
+            margin-left: 15px;
+        }
+
+        .dish-desc { 
+            font-size: 0.95rem; 
+            color: var(--text-muted); 
+            margin-bottom: 12px;
+        }
+
+        .dietary {
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .custom-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: #fafafa;
+            box-sizing: border-box;
+        }
+
+        .btn-add { 
+            background: var(--blue); 
+            color: white; 
+            border: none; 
+            padding: 12px 40px; 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            align-self: center;
+            transition: all 0.2s;
+        }
+
+        .btn-add:active { transform: scale(0.95); opacity: 0.8; }
+
+        /* Order Form */
+        .form-section { 
+            background: #fdfdfd; 
+            padding: 25px; 
+            border-radius: 15px; 
+            margin-top: 60px; 
+            border: 1px solid #eee; 
+        }
+
+        .form-section h3 { 
+            margin-top: 0; 
+            text-align: center; 
+            color: var(--blue); 
+            text-transform: uppercase;
+            font-size: 1.1rem;
+        }
+
+        input, select, textarea { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 10px; 
+            border: 1px solid #ccc; 
+            font-size: 1rem; 
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .checkout-box {
+            position: sticky;
+            bottom: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid var(--whatsapp);
+        }
+
+        .total-price { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            margin-bottom: 15px; 
+            color: var(--blue); 
+            display: block;
+        }
+
+        .btn-whatsapp { 
+            background: var(--whatsapp); 
+            color: white; 
+            border: none; 
+            padding: 18px; 
+            font-size: 1.2rem; 
+            font-weight: 800; 
+            border-radius: 12px; 
+            width: 100%; 
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        /* Confirmation */
+        #thanks {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        #thanks h1 { color: var(--blue); font-size: 2.5rem; margin-bottom: 20px; }
+        #thanks p { font-size: 1.2rem; margin: 10px 0; }
+
+        footer { 
+            background: #111; 
+            color: white; 
+            padding: 50px 20px; 
+            text-align: center; 
+            font-size: 0.9rem; 
+        }
+
+        .footer-line { margin-bottom: 15px; }
+        .footer-line strong { color: var(--gold); display: block; text-transform: uppercase; margin-bottom: 4px; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.jpg" alt="Castelano Logo" class="logo">
+    <div class="tagline">Rustic Italian Mood</div>
+</header>
+
+<div class="container" id="menu-page">
+    
+    <div class="banner">🚨 COLLECTION / PICK-UP ONLY 🚨</div>
+
+    <div class="category-header">Antipasti</div>
+    
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Misto</span><span class="dish-price">£10.00</span></div>
+        <div class="dish-desc">Cured Meats And Cheese Served With Homemade Focaccia And Chutney.</div>
+        <span class="dietary">Vegetarian | GF upon request</span>
+        <input type="text" class="custom-input" placeholder="Notes (e.g. No chutney)">
+        <button class="btn-add" onclick="addToCart(this, 'Misto', 10)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Cremoso ai Peperoni</span><span class="dish-price">£10.00</span></div>
+        <div class="dish-desc">Goat Cheese Mousse Served With Roasted Peppers, Homemade Bread, And Pistachio Brittle.</div>
+        <span class="dietary">GF upon request</span>
+        <input type="text" class="custom-input" placeholder="Notes (e.g. No pistachio)">
+        <button class="btn-add" onclick="addToCart(this, 'Cremoso ai Peperoni', 10)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Panzanella ai Gamberi</span><span class="dish-price">£10.00</span></div>
+        <div class="dish-desc">Pan-fried king prawns, traditional Umbrian bread salad and roasted garlic sauce.</div>
+        <span class="dietary">Vegetarian</span>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Panzanella ai Gamberi', 10)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Tortino ai Funghi</span><span class="dish-price">£10.00</span></div>
+        <div class="dish-desc">Potato and mushroom torte in creamy Gorgonzola sauce, topped with crispy pork cheek.</div>
+        <span class="dietary">GF</span>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Tortino ai Funghi', 10)">+ Add to order</button>
+    </div>
+
+    <div class="category-header">Pasta</div>
+    <div class="category-info">All Pasta is Homemade and Served al Dente.</div>
+    
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Tagliatelle al Ragù</span><span class="dish-price">£17.00</span></div>
+        <div class="dish-desc">Tagliatelle pasta served with slow-cooked beef ragu.</div>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Tagliatelle al Ragù', 17)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Strangozzi alla Norcina</span><span class="dish-price">£17.00</span></div>
+        <div class="dish-desc">Strangozzi pasta with creamy mushroom, truffle, and homemade sausage sauce.</div>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Strangozzi alla Norcina', 17)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Malloreddus al Tonno</span><span class="dish-price">£17.00</span></div>
+        <div class="dish-desc">Sardinian gnocchi with diced tuna, almond, and cherry tomato pesto.</div>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Malloreddus al Tonno', 17)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Caramelle al Gorgonzola</span><span class="dish-price">£17.00</span></div>
+        <div class="dish-desc">Candy-shaped pasta stuffed with beetroot and mozzarella, in creamy Gorgonzola sauce.</div>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Caramelle al Gorgonzola', 17)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Ravioli al Pomodoro</span><span class="dish-price">£17.00</span></div>
+        <div class="dish-desc">Ravioli stuffed with buffalo mozzarella, in a rich tomato-basil sauce.</div>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Ravioli al Pomodoro', 17)">+ Add to order</button>
+    </div>
+
+    <div class="category-header">Contorni</div>
+    
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Patate</span><span class="dish-price">£5.50</span></div>
+        <div class="dish-desc">Roasted Potato with Garlic and Rosemary.</div>
+        <span class="dietary">Vegan</span>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Patate', 5.5)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Insalata</span><span class="dish-price">£5.50</span></div>
+        <div class="dish-desc">Seasonal Leaf Mix.</div>
+        <span class="dietary">Vegan</span>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Insalata', 5.5)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Verdure Grigliate</span><span class="dish-price">£5.50</span></div>
+        <div class="dish-desc">Assorted Grilled Vegetables.</div>
+        <span class="dietary">Vegan</span>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Verdure Grigliate', 5.5)">+ Add to order</button>
+    </div>
+
+    <div class="category-header">Dolci</div>
+    
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Tiramisù</span><span class="dish-price">£6.50</span></div>
+        <div class="dish-desc">Mascarpone cream with coffee infused biscuit.</div>
+        <span class="dietary">Vegetarian</span>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Tiramisù', 6.5)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Cheesecake Bailey’s</span><span class="dish-price">£6.50</span></div>
+        <div class="dish-desc">Chocolate & Bailey’s cheesecake with a buttery biscuit base.</div>
+        <span class="dietary">Vegetarian</span>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Cheesecake Bailey', 6.5)">+ Add to order</button>
+    </div>
+
+    <div class="dish">
+        <div class="dish-top"><span class="dish-name">Panna Cotta</span><span class="dish-price">£6.00</span></div>
+        <div class="dish-desc">Classic vanilla panna cotta with berry coulis.</div>
+        <span class="dietary">Gluten Free</span>
+        <input type="text" class="custom-input" placeholder="Notes...">
+        <button class="btn-add" onclick="addToCart(this, 'Panna Cotta', 6)">+ Add to order</button>
+    </div>
+
+    <div class="form-section">
+        <h3>Order Details</h3>
+        <input type="text" id="fname" placeholder="First Name *">
+        <input type="text" id="lname" placeholder="Last Name *">
+        <select id="ptime">
+            <option value="">Select Collection Time *</option>
+            <option value="12:00 PM">12:00 PM</option>
+            <option value="12:30 PM">12:30 PM</option>
+            <option value="01:00 PM">01:00 PM</option>
+            <option value="01:30 PM">01:30 PM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="02:30 PM">02:30 PM</option>
+            <option value="03:00 PM">03:00 PM</option>
+            <option value="03:30 PM">03:30 PM</option>
+            <option value="04:00 PM">04:00 PM</option>
+            <option value="04:30 PM">04:30 PM</option>
+            <option value="05:00 PM">05:00 PM</option>
+        </select>
+        <textarea id="genNotes" placeholder="General notes (Allergies, door code, etc.)"></textarea>
+    </div>
+
+    <div class="checkout-box">
+        <span class="total-price" id="total-display">Total: £0.00</span>
+        <button class="btn-whatsapp" onclick="sendOrder()">Send WhatsApp Order</button>
+    </div>
+
+</div>
+
+<div class="container" id="thanks">
+    <h1>Grazie Mille!</h1>
+    <p>We’ll start preparing your rustic Italian experience.</p>
+    <p><strong>See you shortly at the shop!</strong></p>
+    <div style="background: #eee; padding: 15px; border-radius: 10px; margin-top: 30px;">
+        <p style="font-size: 0.9rem; margin:0;">Remember to press <strong>SEND</strong> on WhatsApp to finalize your order.</p>
+    </div>
+    <button class="btn-add" style="margin-top: 40px;" onclick="location.reload()">New Order</button>
+</div>
+
+<footer>
+    <div class="footer-line"><strong>📍 Location</strong>Exchange House, Bingham, NG13 8AS</div>
+    <div class="footer-line"><strong>🕒 Hours</strong>Tue - Sat: 11:00 AM - 05:00 PM</div>
+    <div class="footer-line"><strong>📞 Phone</strong>07743 168000</div>
+</footer>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(btn, name, price) {
+        const input = btn.parentElement.querySelector('.custom-input');
+        const note = input.value.trim();
+        
+        cart.push({ name, price, note });
+        total += price;
+        
+        document.getElementById('total-display').innerText = `Total: £${total.toFixed(2)}`;
+        
+        // Feedback visivo
+        const oldText = btn.innerText;
+        btn.innerText = "✓ Added";
+        btn.style.background = "#b39359";
+        input.value = ""; 
+        
+        setTimeout(() => {
+            btn.innerText = oldText;
+            btn.style.background = "";
+        }, 1000);
+    }
+
+    function sendOrder() {
+        const fn = document.getElementById('fname').value.trim();
+        const ln = document.getElementById('lname').value.trim();
+        const tm = document.getElementById('ptime').value;
+        const gn = document.getElementById('genNotes').value.trim();
+
+        if (cart.length === 0) { alert("Your cart is empty!"); return; }
+        if (!fn || !ln || !tm) { alert("Please fill in your name and collection time."); return; }
+
+        let msg = `NEW ORDER - CASTELANO%0A%0A`;
+        msg += `👤 NAME: ${fn.toUpperCase()} ${ln.toUpperCase()}%0A`;
+        msg += `🕒 TIME: ${tm}%0A`;
+        msg += `--------------------------%0A`;
+
+        cart.forEach((item, i) => {
+            msg += `${i + 1}. ${item.name} (£${item.price.toFixed(2)})`;
+            if (item.note) msg += `%0A   - NOTE: ${item.note.toUpperCase()}`;
+            msg += `%0A`;
+        });
+
+        if (gn) {
+            msg += `--------------------------%0A⚠️ EXTRA: ${gn.toUpperCase()}%0A`;
+        }
+
+        msg += `--------------------------%0A💰 TOTAL: £${total.toFixed(2)}`;
+
+        window.open(`https://wa.me/447743168000?text=${msg}`, '_blank');
+
+        document.getElementById('menu-page').style.display = 'none';
+        document.getElementById('thanks').style.display = 'block';
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
